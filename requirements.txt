@@ -1,0 +1,1 @@
+# COOBA uses only Python 3 standard library. No external packages required.

@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: cooba-tra-sua
+    runtime: python
+    plan: free
+    buildCommand: ""
+    startCommand: python server.py
+    envVars:
+      - key: COOBA_ADMIN_PIN
+        value: cooba123

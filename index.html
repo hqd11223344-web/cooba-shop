@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COOBA – Trà sữa &amp; đồ uống</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#top">🥤 COOBA <small>TRÀ SỮA &amp; ĐỒ UỐNG</small></a>
+      <nav>
+        <a href="#menu">MENU</a>
+        <a href="#cart">GIỎ HÀNG</a>
+        <a href="#tracking">THEO DÕI ĐƠN</a>
+        <a href="#member">THÀNH VIÊN</a>
+      </nav>
+      <button class="cartbtn" onclick="document.querySelector('#cart').scrollIntoView({behavior:'smooth'})">
+        🛒 Giỏ hàng <span id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div>
+        <h1>COOBA<br>Uống là mê! 💗</h1>
+        <p>Trà sữa, trà trái cây, matcha và cacao – tùy chỉnh size, lượng đá/đường &amp; topping, thanh toán QR và gửi mã đơn trực tiếp tới chủ quán.</p>
+        <div class="row" style="margin-top:16px;flex-wrap:wrap">
+          <a class="btn" href="#menu" style="text-decoration:none">Khám phá menu</a>
+          <a class="btn btn-outline" href="#tracking" style="text-decoration:none">Tra cứu mã đơn</a>
+        </div>
+      </div>
+      <div class="hero-art">🧋</div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="section-head">
+      <div>
+        <h2 id="menu">Menu nhà COOBA</h2>
+        <div class="sub">Giá đã bao gồm kem/nền theo món · Chọn size, topping, mức đá &amp; đường trước khi thêm</div>
+      </div>
+      <input class="search" id="search" placeholder="Tìm món yêu thích..." oninput="renderMenu()">
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="products"></div>
+
+    <section class="panel" id="cart">
+      <div class="section-head" style="margin-top:0">
+        <div>
+          <h2>Giỏ hàng của bạn 🛍️</h2>
+          <div class="sub">Kiểm tra lại số lượng, size và topping trước khi đặt</div>
+        </div>
+        <button class="btn btn-outline btn-sm" id="clearCartBtn" onclick="clearCart()" style="display:none">Xóa tất cả</button>
+      </div>
+      <div id="cartItems" class="empty">Bạn chưa chọn món nào.</div>
+      <div class="total"><span>Tổng cộng</span><span id="total">0đ</span></div>
+      <button class="btn" onclick="openCheckoutModal()">Tiến hành đặt hàng</button>
+    </section>
+
+    <div class="two-col">
+      <section class="panel" id="tracking" style="margin:0">
+        <h2 style="margin-top:0">Theo dõi đơn hàng 🧾</h2>
+        <p class="sub">Nhập mã đơn (ví dụ: COOBA261206001) để xem trạng thái pha chế &amp; thanh toán.</p>
+        <div class="row" style="margin-top:10px">
+          <input id="trackCode" placeholder="Nhập mã đơn COOBA...">
+          <button class="btn" style="width:auto;white-space:nowrap" onclick="lookupOrder()">Kiểm tra</button>
+        </div>
+        <div id="trackResult" style="margin-top:14px"></div>
+      </section>
+
+      <section class="panel" id="member" style="margin:0">
+        <h2 style="margin-top:0">Thành viên COOBA ⭐</h2>
+        <p class="sub">Nhập số điện thoại để xem điểm tích lũy và lịch sử đơn hàng. Mỗi đơn hoàn thành được cộng 1 điểm.</p>
+        <div class="row" style="margin-top:10px">
+          <input id="lookupPhone" placeholder="Số điện thoại (0...)">
+          <button class="btn" style="width:auto;white-space:nowrap" onclick="lookupMember()">Tra cứu</button>
+        </div>
+        <div id="memberInfo" style="margin-top:14px"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <h2 style="color:white;margin-bottom:6px">COOBA 💗</h2>
+    <p style="margin:4px 0">Cảm ơn bạn đã ghé COOBA!</p>
+    <p id="footerShopInfo" style="font-size:13px;opacity:0.95;margin:6px 0"></p>
+    <p style="margin-top:12px;font-size:13px">
+      <a href="/admin">🔐 Dành cho Chủ quán (Nhận &amp; quản lý mã đơn)</a>
+    </p>
+  </footer>
+
+  <!-- Modal Đặt hàng -->
+  <div class="modal" id="checkoutModal">
+    <div class="dialog">
+      <button class="close" onclick="closeCheckoutModal()">×</button>
+      <h2>Hoàn tất đơn hàng 🌸</h2>
+      <p class="sub">Điền thông tin để tạo mã đơn gửi tới chủ quán.</p>
+
+      <div class="field">
+        <label>Hình thức nhận món</label>
+        <div class="radio-group" id="deliveryTypeGroup">
+          <label class="radio-pill selected">
+            <input type="radio" name="deliveryType" value="delivery" checked onchange="syncCheckoutUI()">
+            🛵 Giao tận nơi
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="deliveryType" value="pickup" onchange="syncCheckoutUI()">
+            🏪 Nhận tại quán
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Họ và tên *</label>
+        <input id="custName" placeholder="Tên người nhận">
+      </div>
+      <div class="field">
+        <label>Số điện thoại *</label>
+        <input id="custPhone" placeholder="Ví dụ: 0912345678" inputmode="tel">
+      </div>
+      <div class="field" id="addressField">
+        <label>Địa chỉ giao hàng *</label>
+        <input id="custAddress" placeholder="Số nhà, tên đường, phường/xã...">
+      </div>
+      <div class="field">
+        <label>Ghi chú cho quán</label>
+        <textarea id="custNote" rows="2" placeholder="Ví dụ: Giao giờ trưa, gọi trước khi đến..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Phương thức thanh toán</label>
+        <div class="radio-group" id="paymentMethodGroup">
+          <label class="radio-pill selected">
+            <input type="radio" name="paymentMethod" value="vietqr" checked onchange="syncCheckoutUI()">
+            📱 Chuyển khoản QR
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="paymentMethod" value="cod" onchange="syncCheckoutUI()">
+            💵 Tiền mặt (COD)
+          </label>
+        </div>
+      </div>
+
+      <div class="note" id="checkoutSummary" style="margin-bottom:14px"></div>
+      <button class="btn" id="submitOrderBtn" style="width:100%" onclick="createOrder()">Tạo mã đơn &amp; thanh toán</button>
+    </div>
+  </div>
+
+  <!-- Modal Thanh toán & Gửi mã đơn cho chủ quán -->
+  <div class="modal" id="paymentModal">
+    <div class="dialog" style="text-align:center">
+      <button class="close" onclick="closePaymentModal()">×</button>
+      <h2 id="paymentModalTitle">Thanh toán COOBA 💗</h2>
+      <p class="sub" id="paymentModalSub">Quét mã QR bằng ứng dụng ngân hàng để thanh toán</p>
+
+      <div style="margin:12px 0">
+        <div class="sub" style="margin-bottom:4px">MÃ ĐƠN CỦA BẠN</div>
+        <div class="code-pill">
+          <span id="payOrderCode">COOBA</span>
+          <button class="chip" type="button" onclick="copyOrderCode()">Copy mã</button>
+        </div>
+      </div>
+
+      <div id="paymentDetails"></div>
+      <img class="qr" id="qr" alt="Mã QR chuyển khoản" src="" style="display:none">
+      <div class="note" id="transferText" style="text-align:left"></div>
+
+      <div id="notifyPaidBox" style="margin-top:14px">
+        <button class="btn btn-green" id="notifyPaidBtn" style="width:100%" onclick="notifyOwnerPaid()">
+          ✅ Tôi đã chuyển khoản – Gửi mã đơn cho quán
+        </button>
+      </div>
+
+      <div class="row" style="margin-top:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-outline btn-sm" type="button" onclick="copyOrderSummary()">📋 Copy chi tiết đơn</button>
+        <button class="btn btn-outline btn-sm" type="button" onclick="closePaymentModal()">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

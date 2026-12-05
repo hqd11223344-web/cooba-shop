@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COOBA – Quản lý &amp; Nhận mã đơn</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="/">🥤 COOBA <small>CHỦ QUÁN · NHẬN MÃ ĐƠN</small></a>
+      <div class="row" id="adminTopActions" style="display:none;flex-wrap:wrap;justify-content:flex-end">
+        <span class="chip" id="liveBadge" style="cursor:default"><span class="live-dot offline" id="liveDot"></span><span id="liveText">Đang kết nối...</span></span>
+        <button class="chip" id="soundToggleBtn" type="button" onclick="toggleSound()">🔔 Âm báo: Bật</button>
+        <button class="chip active" id="tabOrdersBtn" type="button" onclick="switchTab('orders')">📋 Đơn hàng</button>
+        <button class="chip" id="tabSettingsBtn" type="button" onclick="switchTab('settings')">⚙️ Cài đặt &amp; Telegram</button>
+        <button class="btn btn-outline btn-sm" type="button" onclick="logoutAdmin()">Đăng xuất</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Login Panel -->
+    <section class="panel" id="loginPanel" style="max-width:420px;margin:50px auto;text-align:center">
+      <h2>🔐 Đăng nhập Chủ quán</h2>
+      <p class="sub">Nhập mật khẩu để nhận mã đơn trực tiếp khi khách thanh toán.</p>
+      <div class="field">
+        <label>Mật khẩu quản lý</label>
+        <input type="password" id="adminPinInput" placeholder="Nhập PIN (mặc định: cooba123)" onkeydown="if(event.key==='Enter')loginAdmin()">
+      </div>
+      <p id="loginError" class="sub" style="color:#dc2626;min-height:18px"></p>
+      <button class="btn" style="width:100%" onclick="loginAdmin()">Vào trang nhận đơn</button>
+      <p class="sub" style="margin-top:12px"><a href="/" style="color:#d94375">← Quay lại trang đặt nước</a></p>
+    </section>
+
+    <!-- Dashboard -->
+    <div id="dashboard" style="display:none">
+      <div id="alertBanner" class="note" style="display:none;background:#fef2f2;border-color:#fca5a5;margin-bottom:16px"></div>
+
+      <!-- Tab Orders -->
+      <section id="ordersTab">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Đơn hôm nay</div>
+            <div class="kpi-value" id="kpiToday">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Khách báo đã CK</div>
+            <div class="kpi-value" id="kpiClaimed" style="color:#dc2626">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Đang xử lý</div>
+            <div class="kpi-value" id="kpiPreparing">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Doanh thu đã xác nhận (hôm nay)</div>
+            <div class="kpi-value" id="kpiRevenue">0đ</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="section-head" style="margin-top:0">
+            <div>
+              <h2>Danh sách mã đơn realtime</h2>
+              <div class="sub">Đơn mới và thông báo chuyển khoản sẽ tự động hiện lên kèm âm báo</div>
+            </div>
+            <div class="row" style="flex-wrap:wrap">
+              <input class="search" id="adminSearch" placeholder="Tìm mã đơn, tên, SĐT..." oninput="renderOrders()">
+              <button class="btn btn-outline btn-sm" type="button" onclick="loadOrders()">🔄 Làm mới</button>
+              <button class="btn btn-outline btn-sm" type="button" onclick="playChime()">🔊 Thử chuông</button>
+            </div>
+          </div>
+
+          <div class="filters" id="adminFilters"></div>
+          <div id="ordersList"></div>
+        </div>
+      </section>
+
+      <!-- Tab Settings -->
+      <section id="settingsTab" style="display:none">
+        <div class="panel">
+          <h2 style="margin-top:0">⚙️ Cài đặt nhận mã đơn &amp; thanh toán</h2>
+          <p class="sub">Khi khách bấm "Tôi đã chuyển khoản", hệ thống tự động đẩy mã đơn về trang này và gửi tới Telegram / Webhook nếu bạn điền bên dưới.</p>
+
+          <div class="two-col" style="margin-top:16px">
+            <div>
+              <h3 style="margin-top:0">🏦 Tài khoản nhận VietQR</h3>
+              <div class="field">
+                <label>Ngân hàng (mã VietQR, ví dụ: Techcombank, Vietcombank, MBBank, ACB...)</label>
+                <input id="setBankCode">
+              </div>
+              <div class="field">
+                <label>Số tài khoản</label>
+                <input id="setBankAccount">
+              </div>
+              <div class="field">
+                <label>Tên chủ tài khoản (không dấu)</label>
+                <input id="setBankOwner">
+              </div>
+              <div class="field">
+                <label>Số điện thoại quán (hiện ở footer)</label>
+                <input id="setShopPhone" placeholder="Ví dụ: 0909xxxxxx">
+              </div>
+              <div class="field">
+                <label>Địa chỉ quán</label>
+                <input id="setShopAddress" placeholder="Ví dụ: 123 Đường ABC, Quận...">
+              </div>
+            </div>
+
+            <div>
+              <h3 style="margin-top:0">📲 Gửi mã đơn tự động về điện thoại</h3>
+              <div class="note" style="margin-bottom:12px">
+                <b>Cách nhận mã đơn qua Telegram miễn phí:</b><br>
+                1. Nhắn <code>@BotFather</code> trên Telegram → gõ <code>/newbot</code> để lấy <b>Bot Token</b>.<br>
+                2. Nhắn 1 tin cho bot vừa tạo, rồi mở <code>@userinfobot</code> để lấy <b>Chat ID</b> của bạn.<br>
+                3. Dán 2 mã vào bên dưới, bấm Lưu và bấm <b>Gửi tin nhắn thử</b>.
+              </div>
+              <div class="field">
+                <label>Telegram Bot Token</label>
+                <input id="setTgToken" placeholder="123456:ABC-DEF...">
+              </div>
+              <div class="field">
+                <label>Telegram Chat ID</label>
+                <input id="setTgChatId" placeholder="Ví dụ: 987654321">
+              </div>
+              <div class="field">
+                <label>Webhook URL (tùy chọn: Discord / Slack / n8n / Google Apps Script)</label>
+                <input id="setWebhookUrl" placeholder="https://...">
+              </div>
+              <div class="field">
+                <label>Đổi mật khẩu chủ quán (để trống nếu giữ nguyên)</label>
+                <input type="password" id="setNewPin" placeholder="Nhập PIN mới (tối thiểu 4 ký tự)">
+              </div>
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:16px;flex-wrap:wrap">
+            <button class="btn" type="button" onclick="saveSettings()">💾 Lưu cài đặt</button>
+            <button class="btn btn-outline" type="button" onclick="testNotification()">🧪 Gửi tin nhắn thử</button>
+          </div>
+          <div id="settingsStatus" class="sub" style="margin-top:10px"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal In Bill -->
+  <div class="modal" id="printModal">
+    <div class="dialog">
+      <button class="close" onclick="closePrintModal()">×</button>
+      <div id="printArea"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn" style="flex:1" onclick="window.print()">🖨️ In hóa đơn</button>
+        <button class="btn btn-outline" onclick="closePrintModal()">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="admin.js"></script>
+</body>
+</html>

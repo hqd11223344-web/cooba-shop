@@ -1,0 +1,36 @@
+{
+  "categories": ["Tất cả", "Best seller", "Trà sữa", "Trà", "Matcha", "Cacao"],
+  "products": [
+    {"id": "ts-truyen-thong", "name": "Trà sữa truyền thống", "cat": "Trà sữa", "emoji": "🧋", "prices": {"M": 19, "L": 25, "XL": 35}},
+    {"id": "ts-thai-xanh", "name": "Trà sữa Thái xanh", "cat": "Trà sữa", "emoji": "🥛", "prices": {"M": 20, "L": 25, "XL": 35}},
+    {"id": "ts-thai-do", "name": "Trà sữa Thái đỏ", "cat": "Trà sữa", "emoji": "🧋", "prices": {"M": 20, "L": 30, "XL": 35}},
+    {"id": "st-tcdd", "name": "Sữa tươi trân châu đường đen", "cat": "Trà sữa", "emoji": "🤎", "prices": {"M": 0, "L": 30, "XL": 40}},
+    {"id": "tra-oi-hong", "name": "Trà ổi hồng", "cat": "Trà", "emoji": "🍹", "prices": {"M": 25, "L": 35, "XL": 0}},
+    {"id": "tra-xoai-chanh-day", "name": "Trà xoài chanh dây", "cat": "Trà", "emoji": "🥭", "prices": {"M": 25, "L": 35, "XL": 0}},
+    {"id": "tra-atiso", "name": "Trà atiso", "cat": "Trà", "emoji": "🍷", "prices": {"M": 25, "L": 35, "XL": 0}},
+    {"id": "tra-nho", "name": "Trà nho", "cat": "Trà", "emoji": "🍇", "prices": {"M": 0, "L": 25, "XL": 35}},
+    {"id": "tra-viet-quat", "name": "Trà việt quất", "cat": "Trà", "emoji": "🫐", "prices": {"M": 0, "L": 25, "XL": 35}},
+    {"id": "tra-tac", "name": "Trà tắc", "cat": "Trà", "emoji": "🍋", "prices": {"M": 15, "L": 25, "XL": 0}},
+    {"id": "matcha-latte", "name": "Matcha latte", "cat": "Matcha", "emoji": "🍵", "prices": {"M": 25, "L": 32, "XL": 40}},
+    {"id": "matcha-coldwhisk", "name": "Matcha coldwhisk", "cat": "Matcha", "emoji": "🍵", "prices": {"M": 29, "L": 36, "XL": 45}},
+    {"id": "matcha-latte-uji", "name": "Matcha latte Nhật (uji)", "cat": "Matcha", "emoji": "🍵", "prices": {"M": 30, "L": 38, "XL": 48}},
+    {"id": "matcha-coldwhisk-nhat", "name": "Matcha coldwhisk Nhật", "cat": "Matcha", "emoji": "🍵", "prices": {"M": 32, "L": 42, "XL": 52}},
+    {"id": "matcha-caramel", "name": "Matcha caramel", "cat": "Matcha", "emoji": "🍵", "prices": {"M": 28, "L": 39, "XL": 45}},
+    {"id": "matcha-latte-cheese", "name": "Matcha latte kem cheese", "cat": "Matcha", "emoji": "🍵", "prices": {"M": 35, "L": 40, "XL": 48}},
+    {"id": "matcha-caramel-db", "name": "Matcha caramel (bản đặc biệt)", "cat": "Matcha", "emoji": "🍵", "prices": {"M": 33, "L": 42, "XL": 52}},
+    {"id": "matcha-cheese-oreo", "name": "Matcha kem cheese + oreo", "cat": "Matcha", "emoji": "🍵", "prices": {"M": 35, "L": 44, "XL": 58}},
+    {"id": "cacao-latte", "name": "Cacao latte", "cat": "Cacao", "emoji": "☕", "prices": {"M": 35, "L": 40, "XL": 48}},
+    {"id": "cacao-bac-ha", "name": "Cacao bạc hà", "cat": "Cacao", "emoji": "🌿", "prices": {"M": 39, "L": 42, "XL": 50}},
+    {"id": "cacao-latte-caramel", "name": "Cacao latte + caramel", "cat": "Cacao", "emoji": "🍫", "prices": {"M": 38, "L": 42, "XL": 50}},
+    {"id": "bo-gia-dua-non", "name": "Bơ già dừa non", "cat": "Best seller", "emoji": "🥑", "prices": {"M": 30, "L": 40, "XL": 60}}
+  ],
+  "toppings": [
+    {"id": "tc-hoang-kim", "name": "Trân châu hoàng kim", "price": 5},
+    {"id": "tc-den", "name": "Trân châu đen", "price": 5},
+    {"id": "tc-trang", "name": "Trân châu trắng", "price": 5},
+    {"id": "kem-pho-mai", "name": "Kem phô mai", "price": 8},
+    {"id": "thach-pho-mai", "name": "Thạch phô mai", "price": 6}
+  ],
+  "sugarOptions": ["100% đường", "70% đường", "50% đường", "Ít đường", "Không đường"],
+  "iceOptions": ["100% đá", "Ít đá", "Không đá", "Đá riêng"]
+}
